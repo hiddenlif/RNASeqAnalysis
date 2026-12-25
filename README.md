@@ -8,6 +8,35 @@ A complete, auditable secondary analysis of public bulk RNA-seq data from GEO GS
 
 ![Analysis preview](reports/reference/pca.png)
 
+## Results
+
+The source matrix contains 127 samples and 58,311 gene IDs. Metadata filtering retains 112 samples, 28 immune-cell types and **four donors**. The two contrasts below answer different questions and should not be compared with each other.
+
+### Donor and random splits with real labels
+
+| Evaluation | Correct | Accuracy |
+|---|---:|---:|
+| Donor held out | 104 / 112 | 0.92857 |
+| Three-fold random-sample split | 76 / 112 | 0.67857 |
+| Dummy baseline | 4 / 112 | 0.03571 |
+
+Donor-held-out macro F1 is 0.92379, and fold accuracies range from 0.89286 to 0.96429. The random split scores lower here. The two splits differ in training size and class coverage, so the gap does not measure leakage. [Prediction records](reports/reference/predictions.csv).
+
+### Selection leakage with shuffled labels
+
+| Feature selection | Mean accuracy, 20 shuffles | Maximum |
+|---|---:|---:|
+| Inside each training fold | 0.01071 | 0.03571 |
+| On all samples, before holding donors out | 0.57098 | 0.69643 |
+
+This is the negative control. The cell-type labels are shuffled with class counts kept, so chance is 0.03571. Choosing the 300 features on all samples first is the leak the in-fold design avoids. [Permutation results](reports/reference/permutation_control.csv).
+
+### Paired expression contrast
+
+With four donors, the exact two-sided paired p-value floor is 0.125. No gene has BH q < 0.05.
+
+Four donors cannot establish performance in new cohorts. See [Interpretation limits](#interpretation-limits).
+
 ## Analysis
 
 1. Download GEO metadata, the deposited TPM matrix and a PubMed MEDLINE citation. Verify pinned SHA-256 hashes.
@@ -17,10 +46,6 @@ A complete, auditable secondary analysis of public bulk RNA-seq data from GEO GS
 5. Save sample predictions, fold assignments, per-fold scores, a dummy baseline, exploratory PCA and a confusion matrix.
 6. Compare NK and naive B expression within four donors. Enumerate all 16 paired sign flips, correct across genes with Benjamini-Hochberg, and report effect sizes separately from statistical discoveries.
 7. Repeat the donor-held-out evaluation 20 times with shuffled cell-type labels as a negative control, and compare it with a deliberately leaky pipeline that selects features on all samples before the split.
-
-## Results
-
-The source matrix contains 127 samples and 58,311 gene IDs. Metadata filtering retains 112 samples, 28 immune-cell types and four donors. Out-of-donor accuracy is 0.92857, macro F1 is 0.92379 and dummy accuracy is 0.03571. Fold accuracies range from 0.89286 to 0.96429. The separate three-fold random-sample comparator scores 0.67857. The exact two-sided paired p-value floor is 0.125; no gene has BH q < 0.05. Negative control: with the cell-type labels shuffled 20 times (class counts kept), the in-fold pipeline reaches a mean donor-held-out accuracy of 0.01071 (maximum 0.03571; chance is 0.03571). Choosing the 300 features on all samples before holding donors out, with the same shuffled labels, reaches a mean of 0.57098 (maximum 0.69643), which is the leak the in-fold design avoids.
 
 ## What the tests protect
 
@@ -64,11 +89,11 @@ The container runs as an unprivileged user. GitHub Actions uses the same Python 
 - [Machine-readable reference results](reports/reference/summary.json)
 - [Analysis plan](docs/ANALYSIS_PLAN.json), a local design record rather than an externally registered protocol
 
-## Authorship and use
+## License
 
-Prepared for Kalif Shear's scientific Python portfolio. The code, tests and retained execution results are inspectable. These are new portfolio projects; synthetic and public-data provenance is disclosed above. Code is MIT licensed; any external source data remain subject to their own terms and attribution requirements.
+Code is MIT licensed. External source data remain subject to their own terms and attribution requirements.
 
-## Public data provenance
+## Data provenance
 
 Original data: Monaco G et al. (2019), *RNA-Seq Signatures Normalized by mRNA Abundance Allow Absolute Deconvolution of Human Immune Cell Types*, Cell Reports 26:1627–1640.e7. DOI: [10.1016/j.celrep.2019.01.041](https://doi.org/10.1016/j.celrep.2019.01.041).
 

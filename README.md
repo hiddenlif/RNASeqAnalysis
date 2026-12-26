@@ -7,6 +7,20 @@
 </picture>
 </h1>
 
+## Can a perfect score hide test-data leakage?
+
+Both pipelines ordered all four donor pairs correctly in each of two studies. After paired label flips, letting test labels influence the 100-feature ranking raised mean accuracy by **37.5 percentage points** in GSE107011 and **zero** in GSE60424.
+
+**[Read the paper](PAPER.pdf)** · [Text version](PAPER.md) · [Reader files](audit/index.html) · [Changes](CHANGELOG.md)
+
+**Try it offline.** Extract the full ZIP and open `audit/index.html` in a browser. Compare the original labels with paired flips. Change the feature count to ten in GSE60424. The simulation has its own label and rows.
+
+**Verify the result.** With Python 3.12, NumPy and pytest installed, run `python -m pytest -q tests/test_matched.py`.
+
+[Matched plan](docs/MATCHED_PLAN.md) · [Fold records](reports/audit/folds.csv) · [Summary](reports/audit/summary.csv)
+
+## Original multiclass analysis
+
 <p align="center"><a href="#results"><b>Results</b></a> · <a href="#run-it"><b>Run</b></a> · <a href="#data-provenance"><b>Data</b></a> · <a href="#interpretation-limits"><b>Limits</b></a></p>
 
 **Can expression profiles identify immune-cell types in a new donor?** This secondary analysis of GEO GSE107011 covers four donors. It also examines how that small sample limits statistical inference.

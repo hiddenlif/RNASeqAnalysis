@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Local results reader comparing two feature screening rules on held-out donors.">
+<title>Feature screening inside and outside the fold | RNA-seq Analysis</title>
+<link rel="stylesheet" href="reader.css">
+<script src="data.js" defer></script>
+<script src="folds.js" defer></script>
+<script src="reader.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <p class="brand">
+      <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true" focusable="false"><path d="M3 7h9M14.5 7h14.5M3 16h15.5M21 16h8M3 25h5M10.5 25h18.5"/></svg>
+      <span>RNA-seq Analysis</span>
+    </p>
+    <nav aria-label="Sections">
+      <a href="#screening">Screening</a>
+      <a href="#primary" data-needs-rows>Primary</a>
+      <a href="#sensitivity" data-needs-rows>Sensitivity</a>
+      <a href="#rows" data-needs-rows>Rows</a>
+      <a href="#notes">Notes</a>
+    </nav>
+    <div class="tools">
+      <label for="theme">Theme</label>
+      <select id="theme">
+        <option value="system">System</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+      <button type="button" id="print">Print</button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap" tabindex="-1">
+
+  <div class="hero">
+    <div>
+      <p class="kicker">Matched audit</p>
+      <h1>Feature screening inside and outside the fold</h1>
+      <p class="lede">Two ways to choose features, scored on the same held-out donors. One ranks features within each training fold. The other ranks them on every donor before the split, an intentional leak kept as a comparator.</p>
+    </div>
+    <dl class="ledger">
+      <div><dt>Studies</dt><dd>GSE107011, GSE60424</dd></div>
+      <div><dt>Donors</dt><dd>4 complete per study</dd></div>
+      <div><dt>Primary setting</dt><dd>4 donors, k = 100</dd></div>
+      <div><dt>Simulation</dt><dd>Separate noise draws</dd></div>
+      <div><dt>Summary rows</dt><dd id="coverage">Loading</dd></div>
+    </dl>
+  </div>
+
+  <noscript><p class="notice">This reader draws its figures with JavaScript. Enable it for this page to see the results.</p></noscript>
+  <div id="notices" role="status"></div>
+
+  <section id="screening" aria-labelledby="screening-h">
+    <div class="head">
+      <div>
+        <p class="kicker">Figure 1. Schematic</p>
+        <h2 id="screening-h">What the screen can see</h2>
+      </div>
+      <p>Each donor contributes a pair of columns, one per cell type. Features are ranked by the size of their mean paired difference. Both versions fit weights on the training donors alone. They differ in which donors enter the ranking.</p>
+    </div>
+
+    <fieldset class="choice" id="fold-choice">
+      <legend>Held-out donor</legend>
+      <div class="options">
+        <label><input type="radio" name="fold" value="0"><span>Donor 1</span></label>
+        <label><input type="radio" name="fold" value="1"><span>Donor 2</span></label>
+        <label><input type="radio" name="fold" value="2" checked><span>Donor 3</span></label>
+        <label><input type="radio" name="fold" value="3"><span>Donor 4</span></label>
+      </div>
+    </fieldset>
+
+    <div class="pair">
+      <figure>
+        <figcaption><h3>Training folds only</h3><p>The held-out pair stays outside the ranking.</p></figcaption>
+        <div id="matrix-clean" class="plot"></div>
+      </figure>
+      <figure>
+        <figcaption><h3>Before the split</h3><p>The held-out pair helps pick the features later used to score it.</p></figcaption>
+        <div id="matrix-leaky" class="plot"></div>
+      </figure>
+    </div>
+    <p id="matrix-caption" class="reading" aria-live="polite"></p>
+    <ul class="legend">
+      <li><svg viewBox="0 0 16 16" aria-hidden="true"><rect class="mk" x="3" y="3" width="10" height="10"/></svg>Kept in both panels</li>
+      <li><svg viewBox="0 0 16 16" aria-hidden="true"><path class="mk-open" d="M8 1.5 14.5 8 8 14.5 1.5 8Z"/></svg>Kept in this panel only</li>
+      <li><svg viewBox="0 0 16 16" aria-hidden="true"><rect class="scope" x="1.5" y="3" width="13" height="10"/></svg>Columns used for ranking</li>
+      <li class="aside">Shading is illustrative. No study values are drawn.</li>
+    </ul>
+  </section>
+
+  <section id="primary" aria-labelledby="primary-h" data-needs-rows hidden>
+    <div class="head">
+      <div>
+        <p class="kicker">Figure 2. Primary setting</p>
+        <h2 id="primary-h">Four donors, 100 features</h2>
+      </div>
+      <p>Each donor’s labels are kept or swapped as a pair. Four donors give 16 equally weighted assignments, the original order included. Both screening rules are scored on every assignment.</p>
+    </div>
+    <div id="primary-studies" class="pair"></div>
+    <div id="primary-simulation"></div>
+  </section>
+
+  <section id="sensitivity" aria-labelledby="sensitivity-h" data-needs-rows hidden>
+    <div class="head">
+      <div>
+        <p class="kicker">Figure 3. Sensitivity</p>
+        <h2 id="sensitivity-h">Feature count and donor count</h2>
+      </div>
+      <p>The left panel shows mean accuracy under each rule. The right panel shows the paired difference with its run-to-run range. Select a row to read its values and denominators.</p>
+    </div>
+
+    <form id="controls" class="controls" autocomplete="off">
+      <fieldset class="choice">
+        <legend>Cohort</legend>
+        <div class="options">
+          <label><input type="radio" name="cohort" value="all" checked><span>All</span></label>
+          <label><input type="radio" name="cohort" value="GSE107011"><span>GSE107011</span></label>
+          <label><input type="radio" name="cohort" value="GSE60424"><span>GSE60424</span></label>
+          <label><input type="radio" name="cohort" value="synthetic"><span>Simulation</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="choice" id="labels-choice" aria-describedby="labels-hint">
+        <legend>Study labels</legend>
+        <div class="options">
+          <label><input type="radio" name="labels" value="permuted" checked><span>Paired flips</span></label>
+          <label><input type="radio" name="labels" value="observed"><span>Original labels</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="choice">
+        <legend>Group rows by</legend>
+        <div class="options">
+          <label><input type="radio" name="group" value="study" checked><span>Cohort</span></label>
+          <label><input type="radio" name="group" value="k"><span>Feature count</span></label>
+          <label><input type="radio" name="group" value="donors"><span>Donor count</span></label>
+        </div>
+      </fieldset>
+    </form>
+    <p class="hint" id="labels-hint">The label choice applies to the two studies. Simulation rows are always noise draws. In the chart, arrow keys move between rows.</p>
+
+    <ul class="legend">
+      <li><svg viewBox="0 0 16 16" aria-hidden="true"><circle class="dot-clean" cx="8" cy="8" r="6"/></svg>Training folds only (clean)</li>
+      <li><svg viewBox="0 0 16 16" aria-hidden="true"><circle class="dot-leaky" cx="8" cy="8" r="4.5"/></svg>Before the split (leaky)</li>
+      <li><svg viewBox="0 0 34 16" class="long" aria-hidden="true"><path class="range" d="M3 8H31M3 4V12M31 4V12"/><circle class="dot-leaky" cx="19" cy="8" r="4"/></svg>Mean difference, central 95% of runs</li>
+      <li><svg viewBox="0 0 16 16" aria-hidden="true"><path class="single" d="M8 2 14 8 8 14 2 8Z"/></svg>Single run, no range</li>
+      <li><svg viewBox="0 0 16 16" aria-hidden="true"><rect class="mk" x="5" y="5" width="6" height="6"/></svg>Primary setting</li>
+    </ul>
+
+    <div class="explore">
+      <div id="chart" class="plot"></div>
+      <aside id="inspector" aria-labelledby="inspector-h"></aside>
+    </div>
+  </section>
+
+  <section id="rows" aria-labelledby="rows-h" data-needs-rows hidden>
+    <div class="head">
+      <div>
+        <p class="kicker">Table 1. Source values</p>
+        <h2 id="rows-h">Every summary row</h2>
+      </div>
+      <p>Column names match the data file. Sort with any heading. A cohort name opens that row in Figure 3. Choose Folds to verify its margins.</p>
+    </div>
+    <form id="filters" class="filters" autocomplete="off">
+      <label>Cohort
+        <select name="study"><option value="">All</option><option>GSE107011</option><option>GSE60424</option><option value="synthetic">Simulation</option></select>
+      </label>
+      <label>Donors
+        <select name="donors"><option value="">All</option><option>4</option><option>3</option></select>
+      </label>
+      <label>k
+        <select name="k"><option value="">All</option><option>10</option><option>100</option><option>1000</option></select>
+      </label>
+      <label>Labels
+        <select name="control"><option value="">All</option><option value="permuted">Paired flips</option><option value="observed">Original labels</option><option value="noise">Noise draws</option></select>
+      </label>
+      <label class="check"><input type="checkbox" name="full"> Full precision</label>
+      <button type="reset">Reset</button>
+    </form>
+    <p id="row-count" class="hint" role="status"></p>
+    <div class="scroll" role="region" aria-labelledby="rows-h" tabindex="0">
+      <table>
+        <thead><tr id="table-head"></tr></thead>
+        <tbody id="table-body"></tbody>
+      </table>
+    </div>
+    <div id="table-empty" class="empty" hidden>
+      <p>No summary rows match these filters. Studies carry paired flips and original labels. The simulation carries noise draws.</p>
+    </div>
+  </section>
+
+  <section id="trace" aria-labelledby="trace-title" hidden>
+    <p class="kicker">Source records</p>
+    <h2 id="trace-title" tabindex="-1">Fold margins</h2>
+    <p id="trace-status" class="hint"></p>
+    <p class="hint">A positive margin earns 1, a tie earns ½ and a negative margin earns 0.
+      The training and full-data columns differ in where feature ranking occurs.
+      Held identifies the original donor index inside the displayed subset. Indices start at zero.</p>
+    <p class="hint" id="trace-rule"></p>
+    <div id="trace-view" class="scroll" tabindex="0" role="region" aria-label="Saved fold margins"></div>
+    <details id="trace-donors">
+      <summary>Verify the public sample pairs</summary>
+      <div id="trace-map"></div>
+      <p class="hint">Source metadata columns and expression columns count from one after the leading field. Group indices follow the sorted study grouping codes.</p>
+      <a href="../reports/audit/pairing.csv">All sample mappings (CSV)</a>
+    </details>
+    <div class="trace-links"><a href="#rows">Back to summary rows</a><a href="../reports/audit/folds.csv">All fold margins (CSV)</a></div>
+  </section>
+
+  <section id="notes" aria-labelledby="notes-h">
+    <div class="head">
+      <div>
+        <p class="kicker">Notes</p>
+        <h2 id="notes-h">Reading the numbers</h2>
+      </div>
+    </div>
+    <dl class="notes">
+      <div>
+        <dt>Pair-order accuracy</dt>
+        <dd>Each fold asks whether the training donors’ mean difference orders the held-out donor’s two cell types correctly. A correct order scores 1. A tie scores ½. A reversed order scores 0.</dd>
+      </div>
+      <div>
+        <dt>Denominator</dt>
+        <dd>Fold scores are averaged within a run. Runs are then averaged within a setting. In the primary setting, 16 assignments with 4 folds each give 64 scores per study. All 64 reuse the same four donors.</dd>
+      </div>
+      <div>
+        <dt>Central 95% range</dt>
+        <dd>The bar runs from the 2.5th to the 97.5th percentile of the paired run differences. It describes spread among the runs in that row. Uncertainty about a wider population of donors would need a separate estimate.</dd>
+      </div>
+      <div>
+        <dt>Paired flips</dt>
+        <dd>Across all 16 assignments, every held-out pair meets the same training donors in both orientations. Training-only screening therefore averages 0.5 by construction. Reversing all four pairs at once leaves each score unchanged, so the 16 runs form eight mirrored pairs.</dd>
+      </div>
+      <div>
+        <dt>Original labels</dt>
+        <dd>These rows keep the deposited cell-type labels. With all four donors there is a single run of four folds. Three-donor rows cover the possible subsets.</dd>
+      </div>
+      <div>
+        <dt>Simulation</dt>
+        <dd>The 256 replicates are independent normal noise with no built-in group difference. They share no data with either study.</dd>
+      </div>
+      <div>
+        <dt>Scope</dt>
+        <dd>GSE107011 pairs NK with naive B cells. GSE60424 pairs NK with bulk B cells. The studies stay separate throughout. The paired difference compares two screening rules on identical runs with very few donors.</dd>
+      </div>
+    </dl>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>RNA-seq Analysis, matched audit. Runs from local files.</p>
+</footer>
+</body>
+</html>

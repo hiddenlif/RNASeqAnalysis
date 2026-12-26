@@ -1,0 +1,2 @@
+reports/audit/*.csv text eol=lf
+docs/MATCHED_PLAN.md text eol=lf

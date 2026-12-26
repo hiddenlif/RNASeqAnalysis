@@ -1,0 +1,17 @@
+study,accession,key,metadata_column,label,group,matrix_column
+GSE107011,GSM2859463,925L_NK,53,cell type: Natural killer cells,0,53
+GSE107011,GSM2859455,925L_B_naive,45,cell type: Naive B cells,0,45
+GSE107011,GSM2859492,9JD4_NK,82,cell type: Natural killer cells,1,82
+GSE107011,GSM2859484,9JD4_B_naive,74,cell type: Naive B cells,1,74
+GSE107011,GSM2859434,DZQV_NK,24,cell type: Natural killer cells,2,24
+GSE107011,GSM2859426,DZQV_B_naive,16,cell type: Naive B cells,2,16
+GSE107011,GSM2859526,G4YW_NK,116,cell type: Natural killer cells,3,116
+GSE107011,GSM2859518,G4YW_B_naive,108,cell type: Naive B cells,3,108
+GSE60424,GSM1479504,lib293,72,celltype: NK,0,72
+GSE60424,GSM1479501,lib290,69,celltype: B-cells,0,69
+GSE60424,GSM1479511,lib300,79,celltype: NK,1,79
+GSE60424,GSM1479508,lib297,76,celltype: B-cells,1,76
+GSE60424,GSM1479443,lib231,11,celltype: NK,2,11
+GSE60424,GSM1479440,lib228,8,celltype: B-cells,2,8
+GSE60424,GSM1479525,lib314,93,celltype: NK,3,93
+GSE60424,GSM1479522,lib311,90,celltype: B-cells,3,90

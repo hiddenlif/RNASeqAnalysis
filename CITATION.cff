@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "Please identify the commit and the study you used. Cite the original data sources separately."
+title: "RNASeqAnalysis"
+type: software
+authors:
+  - name: "RNASeqAnalysis contributors"
+repository-code: "https://github.com/hiddenlif/RNASeqAnalysis"

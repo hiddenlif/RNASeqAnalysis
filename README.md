@@ -1,12 +1,26 @@
-# RNA-seq Analysis: Donor-Held-Out Classification and Inference
+<h1>
+<picture>
+  <source media="(max-width: 560px) and (prefers-color-scheme: dark)" srcset="docs/repository/cover-phone-dark.svg">
+  <source media="(max-width: 560px)" srcset="docs/repository/cover-phone.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/repository/cover-dark.svg">
+  <img src="docs/repository/cover.svg" width="100%" alt="RNA-seq Analysis: Donor-Held-Out Classification and Inference. Schematic. Short sequence-like strips settle into the rows of a shaded matrix. Brackets mark four groups of columns. One group sits apart.">
+</picture>
+</h1>
 
-A complete, auditable secondary analysis of public bulk RNA-seq data from GEO GSE107011.
+<p align="center"><a href="#results"><b>Results</b></a> · <a href="#run-it"><b>Run</b></a> · <a href="#data-provenance"><b>Data</b></a> · <a href="#interpretation-limits"><b>Limits</b></a></p>
 
-**Question:** Can deposited expression profiles distinguish purified immune-cell populations in held-out donors, and what can four paired donors actually support statistically?
+**Can expression profiles identify immune-cell types in a new donor?** This secondary analysis of GEO GSE107011 covers four donors. It also examines how that small sample limits statistical inference.
+
+<picture>
+  <source media="(max-width: 560px) and (prefers-color-scheme: dark)" srcset="docs/repository/guide-phone-dark.svg">
+  <source media="(max-width: 560px)" srcset="docs/repository/guide-phone.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/repository/guide-dark.svg">
+  <img src="docs/repository/guide.svg" width="100%" alt="Correct cell-type labels out of 112. Donor held out 104, random split 76, dummy baseline 4. Training size and class coverage differ.">
+</picture>
 
 **Data:** Real public data from Monaco et al. (2019), not synthetic expression data. This project is a new secondary analysis of deposited TPM, not a reproduction of the complete original study.
 
-![Analysis preview](reports/reference/pca.png)
+![Principal component plot of the public RNA-seq samples](reports/reference/pca.png)
 
 ## Results
 
@@ -20,7 +34,7 @@ The source matrix contains 127 samples and 58,311 gene IDs. Metadata filtering r
 | Three-fold random-sample split | 76 / 112 | 0.67857 |
 | Dummy baseline | 4 / 112 | 0.03571 |
 
-Donor-held-out macro F1 is 0.92379, and fold accuracies range from 0.89286 to 0.96429. The random split scores lower here. The two splits differ in training size and class coverage, so the gap does not measure leakage. [Prediction records](reports/reference/predictions.csv).
+With donors held out, macro F1 was 0.92379. Accuracy ranged from 0.89286 to 0.96429 across folds. The random split scores lower here. The two splits differ in training size and class coverage, so the gap does not measure leakage. [Prediction records](reports/reference/predictions.csv).
 
 ### Selection leakage with shuffled labels
 
@@ -57,7 +71,7 @@ pandas and NumPy for expression/metadata alignment; SciPy for statistical checks
 
 ## Interpretation limits
 
-Only four donors contribute to the classification and paired contrast. These are healthy purified cell populations, not mixed clinical specimens. There is no independent study, disease cohort, prospective test or clinical validation. PCA is descriptive and uses all included samples; it is not part of validation. Grouped and random splits have different training sizes and class coverage, so their score difference does not isolate a leakage effect. In this dataset the random split performs worse. No hyperparameter search was performed. scikit-learn emits a high-class-count warning in tiny folds; the labels are known categorical cell types, and the warning is retained in the executed notebook. Each donor contributes only one observation per retained cell type. Exact sign-flip inference requires appropriate sign exchangeability under the null. TPM contrasts are not raw-count differential expression; no DESeq2/edgeR claims are made. BH guarantees depend on the relevant null dependence assumptions, and the small exact-p floor prevents discoveries here regardless.
+Only four donors contribute to the classification and paired contrast. These are healthy purified cell populations, not mixed clinical specimens. There is no independent study, disease cohort, prospective test or clinical validation. PCA is descriptive and uses all included samples; it is not part of validation. Grouped and random splits have different training sizes and class coverage, so their score difference does not isolate a leakage effect. In this dataset the random split performs worse. No hyperparameter search was performed. scikit-learn emits a high-class-count warning in tiny folds; the labels identify known cell types. The executed notebook retains the warning. Each donor contributes only one observation per retained cell type. Exact sign-flip inference requires appropriate sign exchangeability under the null. TPM contrasts are not raw-count differential expression; no DESeq2/edgeR claims are made. BH guarantees depend on the relevant null dependence assumptions. The smallest possible exact two-sided p-value here is 0.125.
 
 ## Run it
 
@@ -101,4 +115,4 @@ Original data: Monaco G et al. (2019), *RNA-Seq Signatures Normalized by mRNA Ab
 - [Open-access paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC6367568/)
 - [Exact download URLs and SHA-256 checksums](data/sources.json)
 
-Raw downloads are cached locally and excluded from Git. A changed source hash stops the pipeline for review. Downloaded MEDLINE metadata can change independently of expression data; updating it requires an explicit manifest revision. The original authors generated the experimental data and retain that credit. Published labels serve as reference annotations, not independently re-established biological truth.
+Raw downloads are cached locally and excluded from Git. A changed source hash stops the pipeline for review. Downloaded MEDLINE metadata can change independently of expression data; updating it requires an explicit manifest revision. The original authors generated the experimental data and retain that credit. The analysis uses the published labels as reference annotations. The project did not independently verify them.

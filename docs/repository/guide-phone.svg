@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="359" viewBox="0 0 640 359" role="img" aria-label="Correct cell-type labels out of 112. Donor held out 104, random split 76, dummy baseline 4. Training size and class coverage differ.">
+<title>Correct cell-type labels out of 112. Donor held out 104, random split 76, dummy baseline 4. Training size and class coverage differ.</title>
+<rect x="0" y="0" width="640" height="359" rx="0" fill="#F8F7F2"/>
+<text x="26" y="49" text-anchor="start" font-family="Consolas, 'Liberation Mono', monospace" letter-spacing="1" font-size="27" fill="#374F9C">CELL-TYPE CLASSIFICATION</text>
+<path d="M26 70L614 70" stroke="#C8CFD1" stroke-width="1" fill="none"/>
+<text x="26" y="119" text-anchor="start" font-family="Georgia, 'Times New Roman', serif" letter-spacing="0" font-size="32" fill="#142538">Donor held out</text>
+<text x="614" y="119" text-anchor="end" font-family="Consolas, 'Liberation Mono', monospace" letter-spacing="0" font-size="32" fill="#142538">104 / 112</text>
+<rect x="26" y="135" width="588" height="18" rx="2" fill="#C8CFD1"/>
+<rect x="26" y="135" width="546.0" height="18" rx="2" fill="#374F9C"/>
+<text x="26" y="208" text-anchor="start" font-family="Georgia, 'Times New Roman', serif" letter-spacing="0" font-size="32" fill="#142538">Random split</text>
+<text x="614" y="208" text-anchor="end" font-family="Consolas, 'Liberation Mono', monospace" letter-spacing="0" font-size="32" fill="#142538">76 / 112</text>
+<rect x="26" y="224" width="588" height="18" rx="2" fill="#C8CFD1"/>
+<rect x="26" y="224" width="399.0" height="18" rx="2" fill="#374F9C"/>
+<text x="26" y="297" text-anchor="start" font-family="Georgia, 'Times New Roman', serif" letter-spacing="0" font-size="32" fill="#142538">Dummy baseline</text>
+<text x="614" y="297" text-anchor="end" font-family="Consolas, 'Liberation Mono', monospace" letter-spacing="0" font-size="32" fill="#142538">4 / 112</text>
+<rect x="26" y="313" width="588" height="18" rx="2" fill="#C8CFD1"/>
+<rect x="26" y="313" width="21.0" height="18" rx="2" fill="#374F9C"/>
+</svg>

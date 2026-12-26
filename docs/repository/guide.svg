@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="346" viewBox="0 0 1080 346" role="img" aria-label="Cell-type classification">
+<title>Cell-type classification</title>
+<rect x="0" y="0" width="1080" height="346" rx="0" fill="#F8F7F2"/>
+<text x="35" y="47" text-anchor="start" font-family="Consolas, 'Liberation Mono', monospace" letter-spacing="1.5" font-size="22" fill="#374F9C">CELL-TYPE CLASSIFICATION</text>
+<text x="1045" y="47" text-anchor="end" font-family="Arial, Helvetica, sans-serif" letter-spacing="0" font-size="23" fill="#45586B">Correct predictions</text>
+<path d="M35 70L1045 70" stroke="#C8CFD1" stroke-width="1" fill="none"/>
+<text x="35" y="126" text-anchor="start" font-family="Georgia, 'Times New Roman', serif" letter-spacing="0" font-size="29" fill="#142538">Donor held out</text>
+<rect x="380" y="106" width="456" height="20" rx="2" fill="#C8CFD1"/>
+<rect x="380" y="106" width="423.4" height="20" rx="2" fill="#374F9C"/>
+<text x="1045" y="126" text-anchor="end" font-family="Consolas, 'Liberation Mono', monospace" letter-spacing="0" font-size="29" fill="#142538">104 / 112</text>
+<text x="35" y="190" text-anchor="start" font-family="Georgia, 'Times New Roman', serif" letter-spacing="0" font-size="29" fill="#142538">Random split</text>
+<rect x="380" y="170" width="456" height="20" rx="2" fill="#C8CFD1"/>
+<rect x="380" y="170" width="309.4" height="20" rx="2" fill="#374F9C"/>
+<text x="1045" y="190" text-anchor="end" font-family="Consolas, 'Liberation Mono', monospace" letter-spacing="0" font-size="29" fill="#142538">76 / 112</text>
+<text x="35" y="254" text-anchor="start" font-family="Georgia, 'Times New Roman', serif" letter-spacing="0" font-size="29" fill="#142538">Dummy baseline</text>
+<rect x="380" y="234" width="456" height="20" rx="2" fill="#C8CFD1"/>
+<rect x="380" y="234" width="16.3" height="20" rx="2" fill="#374F9C"/>
+<text x="1045" y="254" text-anchor="end" font-family="Consolas, 'Liberation Mono', monospace" letter-spacing="0" font-size="29" fill="#142538">4 / 112</text>
+<path d="M35 284L1045 284" stroke="#C8CFD1" stroke-width="1" fill="none"/>
+<text x="35" y="323" text-anchor="start" font-family="Arial, Helvetica, sans-serif" letter-spacing="0" font-size="22" fill="#45586B">Training size and class coverage differ. This comparison cannot isolate leakage.</text>
+</svg>

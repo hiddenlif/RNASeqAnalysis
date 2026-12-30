@@ -147,6 +147,7 @@
           <button class="action-btn" id="audit-export">Download CSV</button>
         </div>
       </div>
+      <div id="audit-svg-wrap" style="margin-bottom:1.1rem; overflow-x:auto;"></div>
       <div class="table-wrap" id="audit-wrap"></div>
     </div>
   </section>
@@ -216,6 +217,33 @@ function renderAudit() {
       <thead><tr><th>Study</th><th class="num">Donors</th><th class="num">Genes (k)</th><th>Control</th><th class="num">Valid acc.</th><th class="num">Leaked acc.</th><th class="num">Inflation (pp)</th></tr></thead>
       <tbody>${tbody}</tbody>
     </table>
+  `;
+  // Live SVG grouped bar chart of Valid vs Leaked accuracy for active filter
+  const chartRows = rows.slice(0, 12);
+  const W = 880, H = 220, padL = 42, padR = 16, padT = 20, padB = 54;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const step = plotW / Math.max(1, chartRows.length);
+  const bw = Math.min(22, step * 0.34);
+  const bars = chartRows.map((r, i) => {
+    const cx = padL + i * step + step / 2;
+    const h1 = Number(r.clean) * plotH, h2 = Number(r.leaky) * plotH;
+    const lbl = `${r.study.replace("GSE","G").slice(0,7)} ${r.donors}d k${r.k}`;
+    return `
+      <rect x="${(cx - bw - 1).toFixed(1)}" y="${(padT + plotH - h1).toFixed(1)}" width="${bw.toFixed(1)}" height="${h1.toFixed(1)}" fill="#145D50"/>
+      <rect x="${(cx + 1).toFixed(1)}" y="${(padT + plotH - h2).toFixed(1)}" width="${bw.toFixed(1)}" height="${h2.toFixed(1)}" fill="#A13329"/>
+      <text x="${cx.toFixed(1)}" y="${H-14}" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#586157">${lbl}</text>
+    `;
+  }).join("");
+  document.getElementById("audit-svg-wrap").innerHTML = `
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%; min-width:600px; height:auto; background:#FFFDF8; border:1px solid #D6CFC0;">
+      <line x1="${padL}" y1="${padT + plotH*0.5}" x2="${W-padR}" y2="${padT + plotH*0.5}" stroke="#D6CFC0" stroke-dasharray="3,3"/>
+      ${bars}
+      <text x="6" y="${padT+8}" font-family="IBM Plex Mono" font-size="9.5" fill="#586157">100%</text>
+      <text x="10" y="${padT+plotH*0.5+4}" font-family="IBM Plex Mono" font-size="9.5" fill="#586157">50%</text>
+      <text x="16" y="${padT+plotH}" font-family="IBM Plex Mono" font-size="9.5" fill="#586157">0%</text>
+      <text x="${padL}" y="13" font-family="IBM Plex Mono" font-size="10" fill="#145D50">Green: Valid ranking</text>
+      <text x="${padL+155}" y="13" font-family="IBM Plex Mono" font-size="10" fill="#A13329">Red: Leaked ranking</text>
+    </svg>
   `;
 }
 
